@@ -518,7 +518,7 @@ export default class GndRenderer {
             title = title + '; ENA ID: ' + data.EnaId;
         if (typeof data.ClusterNum !== 'undefined')
             title = title + '; Cluster: ' + data.ClusterNum;
-        if (typeof data.Evalue !== 'undefined' && data.Evalue)
+        if (typeof data.Evalue === 'number')
             title = title + '; E-Value: ' + data.Evalue;
 
         if (title.length > 0) {
