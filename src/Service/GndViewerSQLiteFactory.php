@@ -3,13 +3,14 @@
 namespace Efi\GndViewerBundle\Service;
 
 use Efi\Gnd\GndReaderSQLite;
+use Psr\Log\LoggerInterface;
 
 class GndViewerSQLiteFactory implements GndViewerFactoryInterface
 {
     /**
      * Creates a Reader service for a specific SQLite file on disk.
      */
-    public function createViewerForFile(string $filePath): GndViewerInterface
+    public function createViewerForFile(string $filePath, ?LoggerInterface $logger = null): GndViewerInterface
     {
         $this->ensureFileExists($filePath);
         
@@ -19,7 +20,7 @@ class GndViewerSQLiteFactory implements GndViewerFactoryInterface
             \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION
         ]);
 
-        $gnd = new GndReaderSQLite($pdo);
+        $gnd = new GndReaderSQLite($pdo, $logger);
 
         return new GndViewerService($gnd);
     }
