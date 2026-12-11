@@ -28,19 +28,6 @@ class EfiGndViewerBundle extends AbstractBundle
                         ->scalarNode('pdo')->isRequired()->info('The Service ID of the PDO connection')->end()
                     ->end()
                 ->end()
-                ->arrayNode('gnd_reader_service')
-                    ->canBeEnabled()
-                    ->children()
-                        ->enumNode('driver')->values(['mysql', 'sqlite'])->isRequired()->end()
-                        ->scalarNode('pdo')->isRequired()->info('The Service ID of the PDO connection')->end()
-                    ->end()
-                ->end()
-                ->arrayNode('gnd_viewer_service')
-                    ->canBeEnabled()
-                    ->children()
-                        ->enumNode('driver')->values(['sqlite'])->isRequired()->end()
-                    ->end()
-                ->end()
             ->end();
     }
 

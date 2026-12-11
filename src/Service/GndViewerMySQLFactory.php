@@ -2,7 +2,6 @@
 
 namespace Efi\GndViewerBundle\Service;
 
-use Efi\GndViewerBundle\Service\GndViewer;
 use Efi\GndViewerBundle\Service\GndViewerInterface;
 use Efi\Gnd\Reader\GndReaderMySQL;
 
