@@ -16,7 +16,16 @@
     ],
     "require": {
         "enzymefunctioninitiative/efi-gnd-lib": "@dev",
-        "php": ">=8.2"
+        "php": ">=8.2",
+        "psr/log": "^2.0 || ^3.0",
+        "symfony/asset-mapper": "^7.0",
+        "symfony/config": "^7.0",
+        "symfony/dependency-injection": "^7.0",
+        "symfony/framework-bundle": "^7.0",
+        "symfony/http-foundation": "^7.0",
+        "symfony/http-kernel": "^7.0",
+        "symfony/twig-bundle": "^7.0",
+        "symfony/ux-stimulus": "^2.0"
     },
     "repositories": [
         {
