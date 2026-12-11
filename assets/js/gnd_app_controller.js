@@ -312,7 +312,6 @@ export default class GndAppController extends Controller {
 
         const retrievalParams = this.getDefaultRetrievalParams();
         this.updateRetrievalParamsQuery(retrievalParams);
-        retrievalParams.query = this.searchFormOutlet.getSearchQuery();
 
         this.performSearch(retrievalParams);
     }
@@ -445,6 +444,8 @@ export default class GndAppController extends Controller {
         }
         if (this.config.search.clusterOnLoad) {
             retrievalParams.query = this.config.search.clusterOnLoad;
+        } else if (!retrievalParams.query) {
+            retrievalParams.query = this.searchFormOutlet.getSearchQuery();
         }
         const seqVersion = this.searchFormOutlet.getSequenceVersion();
         retrievalParams.requestedSequenceVersion = seqVersion;
